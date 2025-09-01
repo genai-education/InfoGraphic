@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart Height Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.danger {
+            background: #ef4444;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .dimensions-info {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+        .chart-container-wrapper {
+            border: 2px dashed #e2e8f0;
+            padding: 1rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .chart-container-wrapper::before {
+            content: 'Chart Container Boundary';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: white;
+            padding: 0 0.5rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📊 Chart Height Control Test - InfoCanvas AI</h1>
+        <p>This page tests the chart height explosion fix and canvas constraints.</p>
+
+        <div class="test-section">
+            <h3>1. Chart Height Control Test</h3>
+            <button class="test-button" onclick="testNormalData()">Normal Data</button>
+            <button class="test-button" onclick="testLargeValues()">Large Values</button>
+            <button class="test-button" onclick="testManyDataPoints()">Many Data Points</button>
+            <button class="test-button" onclick="testExtremeValues()">Extreme Values</button>
+            <button class="test-button danger" onclick="clearChart()">Clear Chart</button>
+            
+            <div class="dimensions-info" id="dimensions-info">
+                Chart dimensions will appear here...
+            </div>
+            
+            <div class="chart-container-wrapper">
+                <div class="chart-preview" id="test-chart-preview">
+                    <p>Chart will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Container Measurements</h3>
+            <button class="test-button success" onclick="measureContainer()">Measure Container</button>
+            <div id="measurements" class="dimensions-info" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Resize Test</h3>
+            <button class="test-button" onclick="resizeContainer('small')">Small Container</button>
+            <button class="test-button" onclick="resizeContainer('medium')">Medium Container</button>
+            <button class="test-button" onclick="resizeContainer('large')">Large Container</button>
+            <button class="test-button" onclick="resizeContainer('reset')">Reset Size</button>
+        </div>
+    </div>
+
+    <!-- Include required scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data-analysis.js"></script>
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+
+    <script>
+        let testChart = null;
+        let dataAnalysisEngine = null;
+        let validationSystem = null;
+        let configManager = null;
+        let analysisResults = null;
+
+        // Initialize systems
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                dataAnalysisEngine = new DataAnalysisEngine();
+                validationSystem = new ValidationSystem();
+                configManager = new ConfigManager();
+                console.log('Test systems initialized successfully');
+            } catch (error) {
+                console.error('Failed to initialize systems:', error);
+            }
+        });
+
+        function createTestChart(data, chartType = 'bar') {
+            const chartPreview = document.getElementById('test-chart-preview');
+            
+            // Clean up previous chart
+            if (testChart) {
+                if (testChart.resizeObserver) {
+                    testChart.resizeObserver.disconnect();
+                }
+                if (testChart.resizeTimeout) {
+                    clearTimeout(testChart.resizeTimeout);
+                }
+                testChart.destroy();
+                testChart = null;
+            }
+
+            // Clear container
+            chartPreview.innerHTML = '';
+
+            // Create canvas container with proper constraints
+            const canvasContainer = document.createElement('div');
+            canvasContainer.className = 'chart-canvas-container';
+            
+            const ctx = document.createElement('canvas');
+            
+            // Set explicit canvas dimensions
+            ctx.width = 400;
+            ctx.height = 300;
+            ctx.style.maxWidth = '100%';
+            ctx.style.maxHeight = '100%';
+            ctx.style.width = 'auto';
+            ctx.style.height = 'auto';
+            
+            canvasContainer.appendChild(ctx);
+            chartPreview.appendChild(canvasContainer);
+
+            // Create chart with fixed configuration
+            testChart = new Chart(ctx, {
+                type: chartType,
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    resizeDelay: 0,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 10
+                            }
+                        }
+                    },
+                    layout: {
+                        padding: {
+                            top: 10,
+                            bottom: 10,
+                            left: 10,
+                            right: 10
+                        }
+                    },
+                    scales: chartType !== 'pie' && chartType !== 'doughnut' ? {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            ticks: {
+                                maxTicksLimit: 8,
+                                callback: function(value) {
+                                    if (value >= 1000000) {
+                                        return (value / 1000000).toFixed(1) + 'M';
+                                    } else if (value >= 1000) {
+                                        return (value / 1000).toFixed(1) + 'K';
+                                    }
+                                    return value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            },
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
+                        }
+                    } : {},
+                    animation: {
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+
+            // Add resize observer
+            if (window.ResizeObserver && canvasContainer) {
+                const resizeObserver = new ResizeObserver(entries => {
+                    if (testChart) {
+                        clearTimeout(testChart.resizeTimeout);
+                        testChart.resizeTimeout = setTimeout(() => {
+                            try {
+                                testChart.resize();
+                            } catch (error) {
+                                console.warn('Chart resize error:', error);
+                            }
+                        }, 100);
+                    }
+                });
+                
+                resizeObserver.observe(canvasContainer);
+                testChart.resizeObserver = resizeObserver;
+            }
+
+            // Update dimensions info
+            updateDimensionsInfo();
+        }
+
+        function testNormalData() {
+            const data = {
+                labels: ['Sales', 'Marketing', 'Support', 'Development'],
+                datasets: [{
+                    label: 'Normal Values',
+                    data: [1000, 750, 500, 1200],
+                    backgroundColor: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b']
+                }]
+            };
+            createTestChart(data);
+        }
+
+        function testLargeValues() {
+            const data = {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Large Values',
+                    data: [5000000, 7500000, 6200000, 8900000],
+                    backgroundColor: ['#3b82f6', '#ef4444', '#10b981', '#f59e0b']
+                }]
+            };
+            createTestChart(data);
+        }
+
+        function testManyDataPoints() {
+            const labels = [];
+            const data = [];
+            for (let i = 1; i <= 20; i++) {
+                labels.push(`Item ${i}`);
+                data.push(Math.floor(Math.random() * 1000) + 100);
+            }
+            
+            const chartData = {
+                labels: labels,
+                datasets: [{
+                    label: 'Many Data Points',
+                    data: data,
+                    backgroundColor: '#3b82f6'
+                }]
+            };
+            createTestChart(chartData);
+        }
+
+        function testExtremeValues() {
+            const data = {
+                labels: ['Tiny', 'Small', 'Medium', 'Large', 'Huge'],
+                datasets: [{
+                    label: 'Extreme Values',
+                    data: [1, 100, 10000, 1000000, 100000000],
+                    backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6']
+                }]
+            };
+            createTestChart(data);
+        }
+
+        function clearChart() {
+            if (testChart) {
+                if (testChart.resizeObserver) {
+                    testChart.resizeObserver.disconnect();
+                }
+                if (testChart.resizeTimeout) {
+                    clearTimeout(testChart.resizeTimeout);
+                }
+                testChart.destroy();
+                testChart = null;
+            }
+            
+            document.getElementById('test-chart-preview').innerHTML = '<p>Chart cleared</p>';
+            document.getElementById('dimensions-info').textContent = 'Chart dimensions will appear here...';
+        }
+
+        function updateDimensionsInfo() {
+            const chartPreview = document.getElementById('test-chart-preview');
+            const canvas = chartPreview.querySelector('canvas');
+            const container = chartPreview.querySelector('.chart-canvas-container');
+            
+            let info = 'Chart Dimensions:\n';
+            
+            if (container) {
+                const containerRect = container.getBoundingClientRect();
+                info += `Container: ${containerRect.width.toFixed(0)}px × ${containerRect.height.toFixed(0)}px\n`;
+            }
+            
+            if (canvas) {
+                const canvasRect = canvas.getBoundingClientRect();
+                info += `Canvas Display: ${canvasRect.width.toFixed(0)}px × ${canvasRect.height.toFixed(0)}px\n`;
+                info += `Canvas Internal: ${canvas.width}px × ${canvas.height}px\n`;
+            }
+            
+            const previewRect = chartPreview.getBoundingClientRect();
+            info += `Preview Container: ${previewRect.width.toFixed(0)}px × ${previewRect.height.toFixed(0)}px`;
+            
+            document.getElementById('dimensions-info').textContent = info;
+        }
+
+        function measureContainer() {
+            updateDimensionsInfo();
+            
+            const measurements = document.getElementById('measurements');
+            const chartPreview = document.getElementById('test-chart-preview');
+            const computedStyle = window.getComputedStyle(chartPreview);
+            
+            let info = 'Container CSS Properties:\n';
+            info += `Height: ${computedStyle.height}\n`;
+            info += `Max-Height: ${computedStyle.maxHeight}\n`;
+            info += `Min-Height: ${computedStyle.minHeight}\n`;
+            info += `Overflow: ${computedStyle.overflow}\n`;
+            info += `Display: ${computedStyle.display}\n`;
+            info += `Flex-Direction: ${computedStyle.flexDirection}\n`;
+            
+            measurements.textContent = info;
+            measurements.style.display = 'block';
+        }
+
+        function resizeContainer(size) {
+            const chartPreview = document.getElementById('test-chart-preview');
+            
+            switch (size) {
+                case 'small':
+                    chartPreview.style.width = '300px';
+                    chartPreview.style.height = '200px';
+                    break;
+                case 'medium':
+                    chartPreview.style.width = '500px';
+                    chartPreview.style.height = '300px';
+                    break;
+                case 'large':
+                    chartPreview.style.width = '800px';
+                    chartPreview.style.height = '500px';
+                    break;
+                case 'reset':
+                    chartPreview.style.width = '';
+                    chartPreview.style.height = '';
+                    break;
+            }
+            
+            setTimeout(updateDimensionsInfo, 100);
+        }
+
+        // Auto-update dimensions when window resizes
+        window.addEventListener('resize', () => {
+            setTimeout(updateDimensionsInfo, 100);
+        });
+    </script>
+</body>
+</html>

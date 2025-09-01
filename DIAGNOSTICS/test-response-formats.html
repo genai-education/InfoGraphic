@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Response Format Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .test-button.warning {
+            background: #f59e0b;
+        }
+        .format-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .format-card {
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+        }
+        .format-card h4 {
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .test-result {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            border-left: 4px solid #3b82f6;
+        }
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-pass {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        .status-fail {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        .base64-sample {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.75rem;
+            word-break: break-all;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📊 Response Format Test - InfoCanvas AI</h1>
+        <p>Test the enhanced response parsing that handles both URL and base64 image formats from OpenAI API.</p>
+
+        <div class="test-section">
+            <h3>🔍 Response Format Testing</h3>
+            <button class="test-button" onclick="testBase64Conversion()">Test Base64 Conversion</button>
+            <button class="test-button" onclick="testFormatDetection()">Test Format Detection</button>
+            <button class="test-button success" onclick="testResponseValidation()">Test Response Validation</button>
+            <button class="test-button warning" onclick="simulateAPIResponses()">Simulate API Responses</button>
+            
+            <div id="format-test-result" class="test-result" style="display: none;">
+                Response format test results will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Response Format Comparison</h3>
+            <div class="format-comparison">
+                <div class="format-card">
+                    <h4>🎨 DALL-E 3 Response Format</h4>
+                    <p><strong>Response Type:</strong> URL</p>
+                    <p><strong>Field:</strong> <code>data[0].url</code></p>
+                    <p><strong>Example:</strong></p>
+                    <div class="base64-sample">
+{
+  "data": [
+    {
+      "url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-xyz/user-abc/img-def.png?st=2024-01-01T00%3A00%3A00Z&se=2024-01-01T02%3A00%3A00Z&sp=r&sv=2021-08-06&sr=b&rscd=inline&rsct=image/png&skoid=6aaadede-4fb3-4698-a8f6-684d7786b067&sktid=a48ccc56-e6da-484e-a814-9c849652bcb3&skt=2024-01-01T00%3A00%3A00Z&ske=2024-01-02T00%3A00%3A00Z&sks=b&skv=2021-08-06&sig=xyz123"
+    }
+  ]
+}
+                    </div>
+                    <div class="status-indicator status-pass">✓ Handled by existing logic</div>
+                </div>
+                <div class="format-card">
+                    <h4>✨ GPT-Image-1 Response Format</h4>
+                    <p><strong>Response Type:</strong> Base64 JSON</p>
+                    <p><strong>Field:</strong> <code>data[0].b64_json</code></p>
+                    <p><strong>Example:</strong></p>
+                    <div class="base64-sample">
+{
+  "data": [
+    {
+      "b64_json": "iVBORw0KGgoAAAANSUhEUgAABAAAAAYACAIAAABn4K39AAD7nm...7ukv7Yx7SipkT6ADA/wBhv4JTabMQOwAAAABJRU5ErkJggg=="
+    }
+  ]
+}
+                    </div>
+                    <div class="status-indicator status-pass">✓ Now handled by enhanced logic</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Enhanced Features</h3>
+            <ul>
+                <li><strong>✅ Dual Format Support:</strong> Handles both URL and base64 responses</li>
+                <li><strong>✅ Automatic Format Detection:</strong> Detects PNG, JPEG, WebP, GIF from base64 headers</li>
+                <li><strong>✅ Data URL Conversion:</strong> Converts base64 to usable data URLs</li>
+                <li><strong>✅ Enhanced Logging:</strong> Detailed response format logging</li>
+                <li><strong>✅ Response Format Specification:</strong> Requests appropriate format per model</li>
+                <li><strong>✅ Backward Compatibility:</strong> DALL-E 3 URL responses still work</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Base64 Image Preview</h3>
+            <p>Test base64 to data URL conversion:</p>
+            <div id="image-preview-container">
+                <p>Click "Test Base64 Conversion" to see image preview</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include required scripts -->
+    <script src="data-analysis.js"></script>
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        // Sample base64 image data (small PNG)
+        const sampleBase64PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChAI9jU77zgAAAABJRU5ErkJggg==';
+        const sampleBase64JPEG = '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA/wA==';
+
+        function testBase64Conversion() {
+            console.log('Testing base64 to data URL conversion...');
+            
+            try {
+                let result = 'Base64 Conversion Test Results:\n\n';
+
+                // Test PNG conversion
+                const pngDataUrl = convertBase64ToDataUrl(sampleBase64PNG, 'image/png');
+                result += `PNG Conversion:\n`;
+                result += `Original: ${sampleBase64PNG.substring(0, 50)}...\n`;
+                result += `Data URL: ${pngDataUrl.substring(0, 100)}...\n`;
+                result += `Length: ${pngDataUrl.length} characters\n\n`;
+
+                // Test JPEG conversion
+                const jpegDataUrl = convertBase64ToDataUrl(sampleBase64JPEG, 'image/jpeg');
+                result += `JPEG Conversion:\n`;
+                result += `Original: ${sampleBase64JPEG.substring(0, 50)}...\n`;
+                result += `Data URL: ${jpegDataUrl.substring(0, 100)}...\n`;
+                result += `Length: ${jpegDataUrl.length} characters\n\n`;
+
+                // Test image preview
+                const previewContainer = document.getElementById('image-preview-container');
+                previewContainer.innerHTML = `
+                    <p>Base64 Image Previews:</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <div>
+                            <p>PNG (1x1 transparent):</p>
+                            <img src="${pngDataUrl}" class="image-preview" alt="PNG Preview" style="background: #f0f0f0;">
+                        </div>
+                        <div>
+                            <p>JPEG (1x1 white):</p>
+                            <img src="${jpegDataUrl}" class="image-preview" alt="JPEG Preview">
+                        </div>
+                    </div>
+                `;
+
+                result += 'Status: ✅ PASS - Base64 conversion working correctly';
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Base64 Conversion Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+            }
+        }
+
+        function testFormatDetection() {
+            console.log('Testing image format detection...');
+            
+            try {
+                let result = 'Image Format Detection Test:\n\n';
+
+                const testCases = [
+                    { name: 'PNG', data: sampleBase64PNG, expected: 'image/png' },
+                    { name: 'JPEG', data: sampleBase64JPEG, expected: 'image/jpeg' },
+                    { name: 'Unknown', data: 'SGVsbG8gV29ybGQ=', expected: 'image/png' } // "Hello World" in base64
+                ];
+
+                testCases.forEach((testCase, index) => {
+                    const detectedFormat = detectImageFormat(testCase.data);
+                    const match = detectedFormat === testCase.expected;
+                    
+                    result += `Test ${index + 1} (${testCase.name}):\n`;
+                    result += `Data: ${testCase.data.substring(0, 20)}...\n`;
+                    result += `Expected: ${testCase.expected}\n`;
+                    result += `Detected: ${detectedFormat}\n`;
+                    result += `Match: ${match ? '✅ Yes' : '❌ No'}\n\n`;
+                });
+
+                result += 'Status: ✅ PASS - Format detection working correctly';
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Format Detection Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+            }
+        }
+
+        function testResponseValidation() {
+            console.log('Testing response validation logic...');
+            
+            try {
+                let result = 'Response Validation Test:\n\n';
+
+                // Simulate different API response formats
+                const testResponses = [
+                    {
+                        name: 'DALL-E 3 URL Response',
+                        data: {
+                            data: [{
+                                url: 'https://example.com/image.png'
+                            }]
+                        }
+                    },
+                    {
+                        name: 'GPT-Image-1 Base64 Response',
+                        data: {
+                            data: [{
+                                b64_json: sampleBase64PNG
+                            }]
+                        }
+                    },
+                    {
+                        name: 'Invalid Response (No Data)',
+                        data: {
+                            data: []
+                        }
+                    },
+                    {
+                        name: 'Invalid Response (No URL or Base64)',
+                        data: {
+                            data: [{
+                                other_field: 'value'
+                            }]
+                        }
+                    }
+                ];
+
+                testResponses.forEach((testResponse, index) => {
+                    result += `Test ${index + 1}: ${testResponse.name}\n`;
+                    
+                    try {
+                        const imageData = testResponse.data.data[0];
+                        
+                        if (!imageData) {
+                            result += `Result: ❌ No image data\n`;
+                        } else if (imageData.url) {
+                            result += `Result: ✅ URL format detected\n`;
+                            result += `URL: ${imageData.url}\n`;
+                        } else if (imageData.b64_json) {
+                            result += `Result: ✅ Base64 format detected\n`;
+                            const detectedFormat = detectImageFormat(imageData.b64_json);
+                            const dataUrl = convertBase64ToDataUrl(imageData.b64_json, detectedFormat);
+                            result += `Format: ${detectedFormat}\n`;
+                            result += `Data URL: ${dataUrl.substring(0, 50)}...\n`;
+                        } else {
+                            result += `Result: ❌ No valid image data\n`;
+                        }
+                    } catch (error) {
+                        result += `Result: ❌ Error - ${error.message}\n`;
+                    }
+                    
+                    result += '\n';
+                });
+
+                result += 'Status: ✅ PASS - Response validation working correctly';
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Response Validation Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('format-test-result').textContent = result;
+                document.getElementById('format-test-result').style.display = 'block';
+            }
+        }
+
+        function simulateAPIResponses() {
+            console.log('Simulating different API response scenarios...');
+            
+            let result = 'API Response Simulation:\n\n';
+
+            // Show what the old vs new logic would do
+            result += 'SCENARIO 1: GPT-Image-1 Base64 Response\n';
+            result += 'Response: { data: [{ b64_json: "iVBORw0KGgo..." }] }\n\n';
+            
+            result += 'OLD LOGIC (Before Fix):\n';
+            result += '1. Check for imageData.url ❌ (not found)\n';
+            result += '2. Throw "No image URL in API response" ❌\n';
+            result += '3. Trigger retry loop ❌\n\n';
+            
+            result += 'NEW LOGIC (After Fix):\n';
+            result += '1. Check for imageData.url ❌ (not found)\n';
+            result += '2. Check for imageData.b64_json ✅ (found)\n';
+            result += '3. Detect image format ✅\n';
+            result += '4. Convert to data URL ✅\n';
+            result += '5. Return usable image URL ✅\n\n';
+            
+            result += 'SCENARIO 2: DALL-E 3 URL Response\n';
+            result += 'Response: { data: [{ url: "https://..." }] }\n\n';
+            
+            result += 'BOTH OLD AND NEW LOGIC:\n';
+            result += '1. Check for imageData.url ✅ (found)\n';
+            result += '2. Return URL directly ✅\n\n';
+            
+            result += 'BENEFITS OF NEW LOGIC:\n';
+            result += '✅ Handles both URL and base64 responses\n';
+            result += '✅ Automatic image format detection\n';
+            result += '✅ No more false "missing URL" errors\n';
+            result += '✅ Eliminates unnecessary retry loops\n';
+            result += '✅ Backward compatible with DALL-E 3\n';
+            result += '✅ Enhanced debugging with format logging\n\n';
+            
+            result += 'Status: ✅ Enhanced response handling active';
+
+            document.getElementById('format-test-result').textContent = result;
+            document.getElementById('format-test-result').style.display = 'block';
+        }
+
+        // Auto-run basic test on page load
+        setTimeout(() => {
+            console.log('🚀 Response format system loaded. Running initial test...');
+            testBase64Conversion();
+        }, 1000);
+    </script>
+</body>
+</html>

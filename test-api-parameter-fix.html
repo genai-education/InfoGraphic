@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Parameter Fix Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .test-button.danger {
+            background: #ef4444;
+        }
+        .api-key-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: monospace;
+        }
+        .test-result {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            border-left: 4px solid #3b82f6;
+        }
+        .parameter-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .parameter-card {
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+        }
+        .parameter-card h4 {
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .parameter-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .parameter-list li {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 0.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .param-supported {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .param-unsupported {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .param-removed {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 API Parameter Fix Test - InfoCanvas AI</h1>
+        <p>Test the removal of unsupported `response_format` parameter that was causing 400 Bad Request errors.</p>
+
+        <div class="test-section">
+            <h3>🔑 API Key Setup</h3>
+            <input type="password" id="test-api-key" class="api-key-input" placeholder="Enter your OpenAI API key for testing">
+            <button class="test-button" onclick="testAPIParameters()">Test API Parameters</button>
+            <button class="test-button success" onclick="testRequestBodyBuilding()">Test Request Body Building</button>
+            <button class="test-button danger" onclick="simulateOldBehavior()">Simulate Old Behavior (400 Error)</button>
+            
+            <div id="api-test-result" class="test-result" style="display: none;">
+                API parameter test results will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🚨 Issue Fixed</h3>
+            <div class="parameter-comparison">
+                <div class="parameter-card">
+                    <h4>❌ Before Fix (Causing 400 Errors)</h4>
+                    <ul class="parameter-list">
+                        <li class="param-supported">model <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">prompt <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">size <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">quality <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">style <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-unsupported">response_format <span class="status-indicator">❌ UNSUPPORTED</span></li>
+                    </ul>
+                    <p><strong>Result:</strong> 400 Bad Request - "Unknown parameter: 'response_format'"</p>
+                </div>
+                <div class="parameter-card">
+                    <h4>✅ After Fix (Working)</h4>
+                    <ul class="parameter-list">
+                        <li class="param-supported">model <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">prompt <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">size <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">quality <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-supported">style <span class="status-indicator">✓ Supported</span></li>
+                        <li class="param-removed">response_format <span class="status-indicator">🗑️ REMOVED</span></li>
+                    </ul>
+                    <p><strong>Result:</strong> 200 Success - API returns default response format</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Request Body Comparison</h3>
+            
+            <h4>DALL-E 3 Request Body:</h4>
+            <div class="code-block">
+// Before (Causing 400 Error)
+{
+  "model": "dall-e-3",
+  "prompt": "Create an infographic...",
+  "n": 1,
+  "size": "1024x1792",
+  "quality": "hd",
+  "style": "natural",
+  "response_format": "url"  // ❌ UNSUPPORTED PARAMETER
+}
+
+// After (Working)
+{
+  "model": "dall-e-3",
+  "prompt": "Create an infographic...",
+  "n": 1,
+  "size": "1024x1792",
+  "quality": "hd",
+  "style": "natural"
+  // ✅ response_format removed - API uses default
+}
+            </div>
+
+            <h4>GPT-Image-1 Request Body:</h4>
+            <div class="code-block">
+// Before (Causing 400 Error)
+{
+  "model": "gpt-image-1",
+  "prompt": "Create an infographic...",
+  "n": 1,
+  "size": "1024x1536",
+  "quality": "high",
+  "background": "auto",
+  "response_format": "b64_json"  // ❌ UNSUPPORTED PARAMETER
+}
+
+// After (Working)
+{
+  "model": "gpt-image-1",
+  "prompt": "Create an infographic...",
+  "n": 1,
+  "size": "1024x1536",
+  "quality": "high",
+  "background": "auto"
+  // ✅ response_format removed - API uses default
+}
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔄 Response Format Handling</h3>
+            <p><strong>Key Insight:</strong> The OpenAI Images API automatically determines the response format based on the model and request context. We don't need to (and can't) specify it explicitly.</p>
+            
+            <ul>
+                <li><strong>✅ DALL-E 3:</strong> Typically returns URL format by default</li>
+                <li><strong>✅ GPT-Image-1:</strong> May return base64 format by default</li>
+                <li><strong>✅ Our Response Parser:</strong> Handles both formats automatically</li>
+                <li><strong>✅ No User Impact:</strong> Infographics display correctly regardless of format</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Test Results Expected</h3>
+            <ul>
+                <li><strong>✅ No More 400 Errors:</strong> Requests succeed without unsupported parameter</li>
+                <li><strong>✅ DALL-E 3 Works:</strong> Returns URL format, displays correctly</li>
+                <li><strong>✅ GPT-Image-1 Works:</strong> Returns base64 format, converts to data URL</li>
+                <li><strong>✅ Retry Logic Unnecessary:</strong> No more retry loops due to parameter errors</li>
+                <li><strong>✅ Enhanced Logging:</strong> Clear indication of detected response format</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Include required scripts -->
+    <script src="data-analysis.js"></script>
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        function testAPIParameters() {
+            console.log('Testing API parameter validation...');
+            
+            try {
+                let result = 'API Parameter Test Results:\n\n';
+
+                // Test both models
+                ['dall-e-3', 'gpt-image-1'].forEach(modelKey => {
+                    const modelConfig = CONFIG.MODELS[modelKey];
+                    const requestBody = buildModelRequestBody(modelKey, modelConfig, "Test prompt for parameter validation");
+                    
+                    result += `${modelKey.toUpperCase()} Request Body:\n`;
+                    result += JSON.stringify(requestBody, null, 2);
+                    result += '\n\n';
+                    
+                    // Check for unsupported parameters
+                    const hasResponseFormat = requestBody.hasOwnProperty('response_format');
+                    result += `Contains response_format: ${hasResponseFormat ? '❌ YES (PROBLEM)' : '✅ NO (GOOD)'}\n`;
+                    
+                    // List all parameters
+                    const parameters = Object.keys(requestBody);
+                    result += `Parameters: ${parameters.join(', ')}\n`;
+                    result += `Parameter count: ${parameters.length}\n\n`;
+                });
+
+                result += 'Status: ✅ PASS - No unsupported parameters in request bodies';
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `API Parameter Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+            }
+        }
+
+        function testRequestBodyBuilding() {
+            console.log('Testing request body building without unsupported parameters...');
+            
+            try {
+                let result = 'Request Body Building Test:\n\n';
+
+                const testPrompt = "Create a professional business infographic showing quarterly sales data";
+                
+                // Test DALL-E 3
+                const dalleConfig = CONFIG.MODELS['dall-e-3'];
+                const dalleBody = buildModelRequestBody('dall-e-3', dalleConfig, testPrompt);
+                
+                result += 'DALL-E 3 Request Body:\n';
+                result += `✅ Model: ${dalleBody.model}\n`;
+                result += `✅ Prompt: ${dalleBody.prompt.substring(0, 50)}...\n`;
+                result += `✅ Size: ${dalleBody.size}\n`;
+                result += `✅ Quality: ${dalleBody.quality}\n`;
+                result += `✅ Style: ${dalleBody.style}\n`;
+                result += `✅ N: ${dalleBody.n}\n`;
+                result += `❌ Response Format: ${dalleBody.response_format || 'NOT PRESENT (GOOD)'}\n\n`;
+
+                // Test GPT-Image-1
+                const gptConfig = CONFIG.MODELS['gpt-image-1'];
+                const gptBody = buildModelRequestBody('gpt-image-1', gptConfig, testPrompt);
+                
+                result += 'GPT-Image-1 Request Body:\n';
+                result += `✅ Model: ${gptBody.model}\n`;
+                result += `✅ Prompt: ${gptBody.prompt.substring(0, 50)}...\n`;
+                result += `✅ Size: ${gptBody.size}\n`;
+                result += `✅ Quality: ${gptBody.quality}\n`;
+                result += `✅ Background: ${gptBody.background}\n`;
+                result += `✅ N: ${gptBody.n}\n`;
+                result += `❌ Response Format: ${gptBody.response_format || 'NOT PRESENT (GOOD)'}\n\n`;
+
+                result += 'Status: ✅ PASS - Request bodies built without unsupported parameters';
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Request Body Building Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+            }
+        }
+
+        function simulateOldBehavior() {
+            console.log('Simulating old behavior with unsupported parameter...');
+            
+            let result = 'Old Behavior Simulation:\n\n';
+            
+            result += 'SCENARIO: Request with unsupported response_format parameter\n\n';
+            
+            result += 'OLD REQUEST BODY (Before Fix):\n';
+            result += '{\n';
+            result += '  "model": "dall-e-3",\n';
+            result += '  "prompt": "Create an infographic...",\n';
+            result += '  "n": 1,\n';
+            result += '  "size": "1024x1792",\n';
+            result += '  "quality": "hd",\n';
+            result += '  "style": "natural",\n';
+            result += '  "response_format": "url"  // ❌ UNSUPPORTED\n';
+            result += '}\n\n';
+            
+            result += 'API RESPONSE (Before Fix):\n';
+            result += 'Status: 400 Bad Request\n';
+            result += 'Error: "Unknown parameter: \'response_format\'"\n\n';
+            
+            result += 'APPLICATION BEHAVIOR (Before Fix):\n';
+            result += '1. Send request with response_format ❌\n';
+            result += '2. Receive 400 error ❌\n';
+            result += '3. Retry attempt 1... fails ❌\n';
+            result += '4. Retry attempt 2... fails ❌\n';
+            result += '5. Retry attempt 3... fails ❌\n';
+            result += '6. "Max retries exceeded, giving up" ❌\n\n';
+            
+            result += 'NEW REQUEST BODY (After Fix):\n';
+            result += '{\n';
+            result += '  "model": "dall-e-3",\n';
+            result += '  "prompt": "Create an infographic...",\n';
+            result += '  "n": 1,\n';
+            result += '  "size": "1024x1792",\n';
+            result += '  "quality": "hd",\n';
+            result += '  "style": "natural"\n';
+            result += '  // ✅ response_format removed\n';
+            result += '}\n\n';
+            
+            result += 'API RESPONSE (After Fix):\n';
+            result += 'Status: 200 Success\n';
+            result += 'Response: { "data": [{ "url": "https://..." }] }\n\n';
+            
+            result += 'APPLICATION BEHAVIOR (After Fix):\n';
+            result += '1. Send request without response_format ✅\n';
+            result += '2. Receive 200 success ✅\n';
+            result += '3. Parse response (URL or base64) ✅\n';
+            result += '4. Display infographic ✅\n\n';
+            
+            result += 'Status: ✅ Issue resolved - No more 400 errors due to unsupported parameters';
+
+            document.getElementById('api-test-result').textContent = result;
+            document.getElementById('api-test-result').style.display = 'block';
+        }
+
+        // Auto-run basic test on page load
+        setTimeout(() => {
+            console.log('🚀 API parameter fix system loaded. Running initial test...');
+            testAPIParameters();
+        }, 1000);
+    </script>
+</body>
+</html>

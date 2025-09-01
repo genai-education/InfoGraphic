@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Input Test - InfoCanvas AI</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            min-height: 150px;
+            font-family: monospace;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .test-button.danger {
+            background: #ef4444;
+        }
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #166534;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #dc2626;
+        }
+        .info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #1d4ed8;
+        }
+        .sample-data {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Data Input Testing - InfoCanvas AI</h1>
+        <p>This page helps test and debug data input functionality.</p>
+
+        <div class="test-section">
+            <h3>1. Data Input Field Test</h3>
+            <textarea id="test-data-input" class="test-input" placeholder="Paste or type your data here..."></textarea>
+            <button class="test-button" onclick="testDataInput()">Test Input Detection</button>
+            <button class="test-button success" onclick="loadSampleCSV()">Load Sample CSV</button>
+            <button class="test-button success" onclick="loadSampleJSON()">Load Sample JSON</button>
+            <button class="test-button danger" onclick="clearInput()">Clear Input</button>
+            <div id="input-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Data Parsing Test</h3>
+            <button class="test-button" onclick="testCSVParsing()">Test CSV Parsing</button>
+            <button class="test-button" onclick="testJSONParsing()">Test JSON Parsing</button>
+            <button class="test-button" onclick="testValidation()">Test Validation</button>
+            <div id="parsing-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Sample Data</h3>
+            <h4>CSV Sample:</h4>
+            <div class="sample-data">Category,Value
+Sales,1000
+Marketing,750
+Support,500
+Development,1200
+Operations,300</div>
+            
+            <h4>JSON Sample:</h4>
+            <div class="sample-data">{
+  "labels": ["Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024"],
+  "datasets": [{
+    "label": "Revenue",
+    "data": [45000, 52000, 48000, 61000]
+  }]
+}</div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. System Status</h3>
+            <button class="test-button" onclick="checkSystemStatus()">Check Systems</button>
+            <div id="system-result" class="test-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Include the same scripts as main app -->
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+
+    <script>
+        let validationSystem = null;
+        let configManager = null;
+
+        // Initialize systems
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                validationSystem = new ValidationSystem();
+                configManager = new ConfigManager();
+                console.log('Test systems initialized successfully');
+            } catch (error) {
+                console.error('Failed to initialize systems:', error);
+            }
+        });
+
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `test-result ${type}`;
+            element.style.display = 'block';
+        }
+
+        function testDataInput() {
+            const input = document.getElementById('test-data-input');
+            const value = input.value;
+            
+            const message = `Input Field Test:
+Element found: ${!!input}
+Value length: ${value.length}
+Value type: ${typeof value}
+First 100 chars: ${value.substring(0, 100)}
+Trimmed length: ${value.trim().length}
+Is empty after trim: ${!value.trim()}`;
+            
+            showResult('input-result', message, value.trim() ? 'success' : 'error');
+        }
+
+        function loadSampleCSV() {
+            const csvData = `Category,Value
+Sales,1000
+Marketing,750
+Support,500
+Development,1200
+Operations,300`;
+            
+            document.getElementById('test-data-input').value = csvData;
+            showResult('input-result', 'Sample CSV data loaded', 'success');
+        }
+
+        function loadSampleJSON() {
+            const jsonData = `{
+  "labels": ["Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024"],
+  "datasets": [{
+    "label": "Revenue",
+    "data": [45000, 52000, 48000, 61000]
+  }]
+}`;
+            
+            document.getElementById('test-data-input').value = jsonData;
+            showResult('input-result', 'Sample JSON data loaded', 'success');
+        }
+
+        function clearInput() {
+            document.getElementById('test-data-input').value = '';
+            showResult('input-result', 'Input cleared', 'info');
+        }
+
+        function testCSVParsing() {
+            const input = document.getElementById('test-data-input').value.trim();
+            
+            if (!input) {
+                showResult('parsing-result', 'No data to parse', 'error');
+                return;
+            }
+
+            try {
+                // Simple CSV parsing test
+                const lines = input.split('\n').filter(line => line.trim());
+                const headers = lines[0].split(',').map(h => h.trim());
+                
+                let validRows = 0;
+                for (let i = 1; i < lines.length; i++) {
+                    const values = lines[i].split(',').map(v => v.trim());
+                    if (values.length >= 2 && values[0] && values[1]) {
+                        const numValue = parseFloat(values[1]);
+                        if (!isNaN(numValue)) {
+                            validRows++;
+                        }
+                    }
+                }
+
+                const message = `CSV Parsing Test:
+Total lines: ${lines.length}
+Headers: ${headers.join(', ')}
+Valid data rows: ${validRows}
+Success: ${validRows > 0 ? 'Yes' : 'No'}`;
+
+                showResult('parsing-result', message, validRows > 0 ? 'success' : 'error');
+            } catch (error) {
+                showResult('parsing-result', `CSV parsing error: ${error.message}`, 'error');
+            }
+        }
+
+        function testJSONParsing() {
+            const input = document.getElementById('test-data-input').value.trim();
+            
+            if (!input) {
+                showResult('parsing-result', 'No data to parse', 'error');
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(input);
+                
+                const message = `JSON Parsing Test:
+Parse successful: Yes
+Has labels: ${!!parsed.labels}
+Has datasets: ${!!parsed.datasets}
+Labels count: ${parsed.labels?.length || 0}
+Datasets count: ${parsed.datasets?.length || 0}
+First dataset data count: ${parsed.datasets?.[0]?.data?.length || 0}
+Structure: ${JSON.stringify(Object.keys(parsed), null, 2)}`;
+
+                showResult('parsing-result', message, 'success');
+            } catch (error) {
+                showResult('parsing-result', `JSON parsing error: ${error.message}`, 'error');
+            }
+        }
+
+        function testValidation() {
+            const input = document.getElementById('test-data-input').value.trim();
+            
+            if (!validationSystem) {
+                showResult('parsing-result', 'Validation system not available', 'error');
+                return;
+            }
+
+            if (!input) {
+                showResult('parsing-result', 'No data to validate', 'error');
+                return;
+            }
+
+            try {
+                // Test both CSV and JSON validation
+                let csvResult = null;
+                let jsonResult = null;
+
+                try {
+                    csvResult = validationSystem.validate('csvData', input);
+                } catch (e) {
+                    csvResult = { isValid: false, errors: [e.message] };
+                }
+
+                try {
+                    jsonResult = validationSystem.validate('jsonData', input);
+                } catch (e) {
+                    jsonResult = { isValid: false, errors: [e.message] };
+                }
+
+                const message = `Validation Test Results:
+
+CSV Validation:
+Valid: ${csvResult.isValid}
+Errors: ${csvResult.errors?.join(', ') || 'None'}
+Warnings: ${csvResult.warnings?.join(', ') || 'None'}
+
+JSON Validation:
+Valid: ${jsonResult.isValid}
+Errors: ${jsonResult.errors?.join(', ') || 'None'}
+Warnings: ${jsonResult.warnings?.join(', ') || 'None'}
+
+Recommended: ${csvResult.isValid ? 'CSV' : jsonResult.isValid ? 'JSON' : 'Neither format is valid'}`;
+
+                showResult('parsing-result', message, (csvResult.isValid || jsonResult.isValid) ? 'success' : 'error');
+            } catch (error) {
+                showResult('parsing-result', `Validation error: ${error.message}`, 'error');
+            }
+        }
+
+        function checkSystemStatus() {
+            const status = `System Status:
+ValidationSystem: ${validationSystem ? '✅ Loaded' : '❌ Not loaded'}
+ConfigManager: ${configManager ? '✅ Loaded' : '❌ Not loaded'}
+LocalStorage: ${typeof Storage !== 'undefined' ? '✅ Available' : '❌ Not available'}
+JSON support: ${typeof JSON !== 'undefined' ? '✅ Available' : '❌ Not available'}
+Console logging: Check browser console for detailed logs
+
+DOM Elements:
+Test input field: ${document.getElementById('test-data-input') ? '✅ Found' : '❌ Not found'}`;
+            
+            showResult('system-result', status, 'info');
+        }
+
+        // Auto-test on page load
+        setTimeout(() => {
+            checkSystemStatus();
+        }, 1000);
+    </script>
+</body>
+</html>

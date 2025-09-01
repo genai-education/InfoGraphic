@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Functionality Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .test-button.warning {
+            background: #f59e0b;
+        }
+        .sample-data {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+            border-left: 4px solid #3b82f6;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .feature-list li {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feature-added {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .feature-enhanced {
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .feature-fixed {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .download-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #6366f1;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+        .download-link:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>📁 Import Functionality Test - InfoCanvas AI</h1>
+        <p>Test the enhanced data import capabilities including CSV, JSON, and article file imports.</p>
+
+        <div class="test-section">
+            <h3>✅ Features Added/Fixed</h3>
+            <ul class="feature-list">
+                <li class="feature-added">✅ Import CSV Button - Upload CSV files directly</li>
+                <li class="feature-added">✅ Import JSON Button - Upload JSON files directly</li>
+                <li class="feature-added">✅ Import Article Button - Upload text files for article processing</li>
+                <li class="feature-enhanced">🔧 Enhanced CSV Parser - Now handles tab-separated values</li>
+                <li class="feature-enhanced">🔧 Auto-delimiter Detection - Supports comma, tab, semicolon, pipe</li>
+                <li class="feature-fixed">🐛 Fixed CSV Parsing Error - Your quarterback data now works</li>
+                <li class="feature-enhanced">🔧 Better Error Messages - Clear feedback for parsing issues</li>
+                <li class="feature-added">✅ Article Import Functionality - Full text file import support</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🏈 Your Quarterback Data (Now Fixed!)</h3>
+            <p>The data you provided should now work correctly. Here's what was fixed:</p>
+            
+            <div class="sample-data">Name	WINS
+Samuel Cummings IV	8
+Tom Brady	7
+Joe Montana	4
+Raymond Gibson III	4
+Terry Bradshaw	4
+Shedeur Sanders	4
+Patrick Mahomes	3
+William Plump	3
+Troy Aikman	3
+Paul Chaney	3
+Brett Farve [MU11]	2
+John Elway	2
+Peyton Manning [MU11]	3
+Warren Moon	2
+Bart Starr	2
+Eli Manning	2
+Peyton Manning	2
+Michael Vick	2
+Roger Staubach	2
+Jim Plunkett	2
+Ben Roethlisberger	2
+Bob Griese	2</div>
+
+            <p><strong>Issues Fixed:</strong></p>
+            <ul>
+                <li>✅ <strong>Tab-separated values</strong> - Parser now detects and handles tabs</li>
+                <li>✅ <strong>Auto-delimiter detection</strong> - Automatically chooses best delimiter</li>
+                <li>✅ <strong>Better validation</strong> - More flexible data validation</li>
+                <li>✅ <strong>Enhanced logging</strong> - Clear feedback about parsing process</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Test Sample Files</h3>
+            <p>Download these sample files to test the import functionality:</p>
+            
+            <h4>CSV Test Files:</h4>
+            <div>
+                <a href="data:text/csv;charset=utf-8,Name,WINS%0ASamuel%20Cummings%20IV,8%0ATom%20Brady,7%0AJoe%20Montana,4" 
+                   download="quarterback_wins.csv" class="download-link">📊 Quarterback Wins (CSV)</a>
+                
+                <a href="data:text/csv;charset=utf-8,Product,Sales%0AProduct%20A,1500%0AProduct%20B,2200%0AProduct%20C,1800" 
+                   download="sales_data.csv" class="download-link">💰 Sales Data (CSV)</a>
+            </div>
+
+            <h4>Tab-Separated Test Files:</h4>
+            <div>
+                <a href="data:text/plain;charset=utf-8,Name%09WINS%0ASamuel%20Cummings%20IV%098%0ATom%20Brady%097%0AJoe%20Montana%094" 
+                   download="quarterback_wins.tsv" class="download-link">🏈 Quarterback Wins (TSV)</a>
+            </div>
+
+            <h4>JSON Test Files:</h4>
+            <div>
+                <a href='data:application/json;charset=utf-8,{"labels":["Q1","Q2","Q3","Q4"],"datasets":[{"label":"Revenue","data":[45000,52000,48000,61000]}]}' 
+                   download="quarterly_revenue.json" class="download-link">📈 Quarterly Revenue (JSON)</a>
+            </div>
+
+            <h4>Article Test Files:</h4>
+            <div>
+                <a href="data:text/plain;charset=utf-8,The%20quarterly%20sales%20report%20shows%20significant%20growth.%20Q1%20revenue%20was%20%2445%2C000%2C%20Q2%20reached%20%2452%2C000%2C%20Q3%20dipped%20to%20%2448%2C000%2C%20and%20Q4%20achieved%20a%20record%20%2461%2C000.%20This%20represents%20a%2035%25%20year-over-year%20growth." 
+                   download="sales_article.txt" class="download-link">📰 Sales Article (TXT)</a>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🧪 Testing Instructions</h3>
+            <ol>
+                <li><strong>Open InfoCanvas AI:</strong> <a href="index.html" target="_blank">http://localhost:8000/index.html</a></li>
+                <li><strong>Test CSV Import:</strong>
+                    <ul>
+                        <li>Download the "Quarterback Wins (CSV)" file above</li>
+                        <li>Click "📊 Import CSV" button</li>
+                        <li>Select the downloaded file</li>
+                        <li>Verify data loads and chart preview appears</li>
+                    </ul>
+                </li>
+                <li><strong>Test Tab-Separated Data:</strong>
+                    <ul>
+                        <li>Copy your original quarterback data (with tabs)</li>
+                        <li>Paste directly into the data input field</li>
+                        <li>Verify it now parses correctly</li>
+                    </ul>
+                </li>
+                <li><strong>Test JSON Import:</strong>
+                    <ul>
+                        <li>Download the "Quarterly Revenue (JSON)" file</li>
+                        <li>Click "📋 Import JSON" button</li>
+                        <li>Select the downloaded file</li>
+                        <li>Verify data loads correctly</li>
+                    </ul>
+                </li>
+                <li><strong>Test Article Import:</strong>
+                    <ul>
+                        <li>Switch to "Article Input" tab</li>
+                        <li>Download the "Sales Article (TXT)" file</li>
+                        <li>Click "📰 Import Text File" button</li>
+                        <li>Select the downloaded file</li>
+                        <li>Verify article loads in the text area</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 Technical Improvements</h3>
+            
+            <h4>Enhanced CSV Parser:</h4>
+            <ul>
+                <li><strong>Auto-delimiter Detection:</strong> Automatically detects comma, tab, semicolon, or pipe separators</li>
+                <li><strong>Flexible Validation:</strong> More lenient validation that focuses on data structure</li>
+                <li><strong>Better Error Messages:</strong> Clear feedback about what went wrong and how to fix it</li>
+                <li><strong>Quote Handling:</strong> Properly handles quoted values in CSV files</li>
+                <li><strong>Detailed Logging:</strong> Console logs show parsing progress and issues</li>
+            </ul>
+
+            <h4>File Import System:</h4>
+            <ul>
+                <li><strong>Multiple File Types:</strong> CSV, TSV, TXT, JSON, MD, DOC, DOCX support</li>
+                <li><strong>File Validation:</strong> Checks file extensions and content</li>
+                <li><strong>Error Handling:</strong> Graceful handling of file read errors</li>
+                <li><strong>User Feedback:</strong> Clear success/error notifications</li>
+                <li><strong>Auto-tab Switching:</strong> Automatically switches to appropriate tab</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Expected Results</h3>
+            <ul>
+                <li>✅ <strong>Your quarterback data now works</strong> - No more parsing errors</li>
+                <li>✅ <strong>CSV files import successfully</strong> - Direct file upload works</li>
+                <li>✅ <strong>JSON files import successfully</strong> - Structured data import works</li>
+                <li>✅ <strong>Article files import successfully</strong> - Text file import works</li>
+                <li>✅ <strong>Tab-separated data parses correctly</strong> - Auto-detection works</li>
+                <li>✅ <strong>Clear error messages</strong> - Helpful feedback when issues occur</li>
+                <li>✅ <strong>Chart previews display</strong> - Visual feedback for data validation</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h3>🚀 Next Steps</h3>
+            <p>After testing the import functionality:</p>
+            <ol>
+                <li><strong>Import your quarterback data</strong> using the enhanced parser</li>
+                <li><strong>Generate an infographic</strong> with your data</li>
+                <li><strong>Try different file formats</strong> to test all import options</li>
+                <li><strong>Test article processing</strong> with the article import feature</li>
+                <li><strong>Report any remaining issues</strong> for further fixes</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        console.log('🚀 Import functionality test page loaded');
+        console.log('📁 Test the enhanced import features in the main application');
+    </script>
+</body>
+</html>

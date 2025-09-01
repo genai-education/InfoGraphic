@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Key Test - InfoCanvas AI</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #166534;
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #dc2626;
+        }
+        .info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 API Key Testing - InfoCanvas AI</h1>
+        <p>This page helps debug API key storage and validation issues.</p>
+
+        <div class="test-section">
+            <h3>1. API Key Input Test</h3>
+            <input type="password" id="test-api-key" class="test-input" placeholder="Enter your OpenAI API key (sk-...)">
+            <button class="test-button" onclick="testApiKeyValidation()">Validate API Key</button>
+            <button class="test-button" onclick="testApiKeyStorage()">Store API Key</button>
+            <button class="test-button" onclick="testApiKeyRetrieval()">Retrieve API Key</button>
+            <div id="validation-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. System Status</h3>
+            <button class="test-button" onclick="checkSystemStatus()">Check Systems</button>
+            <div id="system-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Configuration Test</h3>
+            <button class="test-button" onclick="testConfiguration()">Test Config Manager</button>
+            <button class="test-button" onclick="clearAllData()">Clear All Data</button>
+            <div id="config-result" class="test-result" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Sample API Keys for Testing</h3>
+            <p><strong>Valid Format:</strong> sk-1234567890abcdef1234567890abcdef1234567890abcdef</p>
+            <p><strong>Invalid Format:</strong> invalid-key-format</p>
+            <p><strong>Empty:</strong> (leave blank)</p>
+            <button class="test-button" onclick="fillSampleKey()">Fill Sample Valid Key</button>
+            <button class="test-button" onclick="fillInvalidKey()">Fill Invalid Key</button>
+        </div>
+    </div>
+
+    <!-- Include the same scripts as main app -->
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+
+    <script>
+        let validationSystem = null;
+        let configManager = null;
+
+        // Initialize systems
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                validationSystem = new ValidationSystem();
+                configManager = new ConfigManager();
+                console.log('Test systems initialized successfully');
+            } catch (error) {
+                console.error('Failed to initialize systems:', error);
+            }
+        });
+
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `test-result ${type}`;
+            element.style.display = 'block';
+        }
+
+        function testApiKeyValidation() {
+            const apiKey = document.getElementById('test-api-key').value;
+            
+            if (!validationSystem) {
+                showResult('validation-result', 'Validation system not initialized', 'error');
+                return;
+            }
+
+            try {
+                const result = validationSystem.validate('apiKey', apiKey);
+                const message = `Validation Result:
+Valid: ${result.isValid}
+Errors: ${result.errors.join(', ') || 'None'}
+Warnings: ${result.warnings.join(', ') || 'None'}
+Suggestions: ${result.suggestions.join(', ') || 'None'}
+
+API Key Info:
+Length: ${apiKey.length}
+Starts with 'sk-': ${apiKey.startsWith('sk-')}
+Type: ${typeof apiKey}`;
+                
+                showResult('validation-result', message, result.isValid ? 'success' : 'error');
+            } catch (error) {
+                showResult('validation-result', `Validation error: ${error.message}`, 'error');
+            }
+        }
+
+        function testApiKeyStorage() {
+            const apiKey = document.getElementById('test-api-key').value;
+            
+            if (!configManager) {
+                showResult('validation-result', 'Config manager not initialized', 'error');
+                return;
+            }
+
+            try {
+                configManager.set('api.keys.openai', apiKey);
+                configManager.set('security.rememberApiKey', true);
+                showResult('validation-result', `API key stored successfully!\nLength: ${apiKey.length}`, 'success');
+            } catch (error) {
+                showResult('validation-result', `Storage error: ${error.message}`, 'error');
+            }
+        }
+
+        function testApiKeyRetrieval() {
+            if (!configManager) {
+                showResult('validation-result', 'Config manager not initialized', 'error');
+                return;
+            }
+
+            try {
+                const storedKey = configManager.get('api.keys.openai', '');
+                const rememberSetting = configManager.get('security.rememberApiKey', false);
+                
+                const message = `Retrieved API Key:
+Length: ${storedKey.length}
+Starts with 'sk-': ${storedKey.startsWith('sk-')}
+Remember setting: ${rememberSetting}
+First 10 chars: ${storedKey.substring(0, 10)}...`;
+                
+                showResult('validation-result', message, storedKey ? 'success' : 'info');
+            } catch (error) {
+                showResult('validation-result', `Retrieval error: ${error.message}`, 'error');
+            }
+        }
+
+        function checkSystemStatus() {
+            const status = `System Status:
+ValidationSystem: ${validationSystem ? '✅ Loaded' : '❌ Not loaded'}
+ConfigManager: ${configManager ? '✅ Loaded' : '❌ Not loaded'}
+LocalStorage available: ${typeof Storage !== 'undefined' ? '✅ Yes' : '❌ No'}
+Console logging: Check browser console for detailed logs`;
+            
+            showResult('system-result', status, 'info');
+        }
+
+        function testConfiguration() {
+            if (!configManager) {
+                showResult('config-result', 'Config manager not initialized', 'error');
+                return;
+            }
+
+            try {
+                // Test basic config operations
+                configManager.set('test.value', 'hello world');
+                const retrieved = configManager.get('test.value');
+                
+                const config = configManager.export(false);
+                
+                const message = `Configuration Test:
+Set/Get test: ${retrieved === 'hello world' ? '✅ Pass' : '❌ Fail'}
+Export function: ${config ? '✅ Works' : '❌ Fail'}
+Config version: ${config?.data?.version || 'Unknown'}
+Storage key: ${configManager.storageKey}`;
+                
+                showResult('config-result', message, 'success');
+            } catch (error) {
+                showResult('config-result', `Config test error: ${error.message}`, 'error');
+            }
+        }
+
+        function clearAllData() {
+            try {
+                localStorage.clear();
+                if (configManager) {
+                    configManager.reset();
+                }
+                document.getElementById('test-api-key').value = '';
+                showResult('config-result', 'All data cleared successfully', 'success');
+            } catch (error) {
+                showResult('config-result', `Clear error: ${error.message}`, 'error');
+            }
+        }
+
+        function fillSampleKey() {
+            document.getElementById('test-api-key').value = 'sk-1234567890abcdef1234567890abcdef1234567890abcdef';
+        }
+
+        function fillInvalidKey() {
+            document.getElementById('test-api-key').value = 'invalid-key-format';
+        }
+    </script>
+</body>
+</html>

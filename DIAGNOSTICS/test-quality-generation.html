@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Quality Infographic Generation Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.premium {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        .prompt-preview {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .quality-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .comparison-item {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .comparison-item h4 {
+            margin: 0 0 1rem 0;
+        }
+        .feature-list {
+            text-align: left;
+            margin: 1rem 0;
+        }
+        .feature-list li {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+        .feature-list .new-feature {
+            color: #10b981;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>✨ High-Quality Infographic Generation Test</h1>
+        <p>Test the enhanced professional-grade infographic generation with advanced prompt engineering.</p>
+
+        <div class="test-section">
+            <h3>🎨 Template Quality Showcase</h3>
+            <button class="test-button premium" onclick="testBusinessTemplate()">Business Professional</button>
+            <button class="test-button premium" onclick="testMarketingTemplate()">Marketing Dynamic</button>
+            <button class="test-button premium" onclick="testFinancialTemplate()">Financial Analytical</button>
+            <button class="test-button premium" onclick="testHealthcareTemplate()">Healthcare Clean</button>
+            
+            <div id="template-info" class="prompt-preview" style="display: none;">
+                Template information will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔍 Prompt Engineering Preview</h3>
+            <button class="test-button" onclick="showDataPrompt()">Data Infographic Prompt</button>
+            <button class="test-button" onclick="showArticlePrompt()">Article Infographic Prompt</button>
+            
+            <div id="prompt-preview" class="prompt-preview" style="display: none;">
+                Generated prompt will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📊 Quality Enhancement Features</h3>
+            <div class="quality-comparison">
+                <div class="comparison-item">
+                    <h4>Previous Version</h4>
+                    <ul class="feature-list">
+                        <li>Basic prompt generation</li>
+                        <li>Standard quality settings</li>
+                        <li>Limited template options</li>
+                        <li>Square format (1024x1024)</li>
+                        <li>Basic error handling</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h4>Enhanced Version ✨</h4>
+                    <ul class="feature-list">
+                        <li class="new-feature">Professional prompt engineering</li>
+                        <li class="new-feature">HD quality with natural style</li>
+                        <li class="new-feature">Industry-specific templates</li>
+                        <li class="new-feature">Vertical format (1024x1792)</li>
+                        <li class="new-feature">Quality scoring system</li>
+                        <li class="new-feature">Design excellence standards</li>
+                        <li class="new-feature">Typography hierarchy</li>
+                        <li class="new-feature">Accessibility compliance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Quality Standards</h3>
+            <div class="feature-list">
+                <li><strong>Perfect Accuracy:</strong> Zero spelling errors, grammatical mistakes, or factual inaccuracies</li>
+                <li><strong>Spatial Excellence:</strong> Flawless alignment, consistent spacing, balanced proportions</li>
+                <li><strong>Logical Continuity:</strong> Coherent information flow and meaningful element connections</li>
+                <li><strong>Professional Polish:</strong> Publication-ready quality with sophisticated design aesthetics</li>
+                <li><strong>Typography Hierarchy:</strong> Proper font sizing and visual hierarchy</li>
+                <li><strong>Color Harmony:</strong> Professional palettes with excellent contrast ratios</li>
+                <li><strong>Accessibility:</strong> WCAG AA compliant color contrast</li>
+                <li><strong>Format Optimization:</strong> Vertical layout optimized for digital and print</li>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for testing
+        const sampleData = {
+            business: `Quarter,Revenue
+Q1 2024,2500000
+Q2 2024,2800000
+Q3 2024,3200000
+Q4 2024,3600000`,
+            
+            marketing: `Channel,Conversions
+Social Media,1250
+Email Marketing,980
+Content Marketing,750
+Paid Advertising,1100`,
+            
+            financial: `Category,Amount
+Revenue,5200000
+Operating Expenses,3100000
+Marketing Costs,850000
+Net Profit,1250000`,
+            
+            healthcare: `Metric,Value
+Patient Satisfaction,4.8
+Treatment Success Rate,94
+Average Wait Time,12
+Staff Efficiency,87`
+        };
+
+        const sampleArticle = `Our company achieved remarkable growth in 2024, with revenue increasing by 44% compared to the previous year. The marketing department contributed significantly with a 35% increase in lead generation, while customer satisfaction scores improved to 4.8 out of 5. Operational efficiency gains of 15% helped reduce costs while maintaining service quality.`;
+
+        function testBusinessTemplate() {
+            showTemplateInfo('business', 'Business Professional Template', 
+                'Corporate-grade infographics with executive polish, clean geometric charts, and formal typography hierarchy.');
+        }
+
+        function testMarketingTemplate() {
+            showTemplateInfo('marketing', 'Marketing Dynamic Template', 
+                'Vibrant marketing infographics with engaging visual storytelling, modern icons, and bold typography.');
+        }
+
+        function testFinancialTemplate() {
+            showTemplateInfo('financial', 'Financial Analytical Template', 
+                'Sophisticated financial infographics with analytical precision, detailed charts, and conservative styling.');
+        }
+
+        function testHealthcareTemplate() {
+            showTemplateInfo('healthcare', 'Healthcare Clean Template', 
+                'Clean medical infographics with calming colors, medical icons, and trustworthy typography.');
+        }
+
+        function showTemplateInfo(type, name, description) {
+            const info = `${name}
+
+Description: ${description}
+
+Sample Data:
+${sampleData[type]}
+
+Key Features:
+• Industry-specific color palette
+• Professional typography hierarchy  
+• Optimized visual elements
+• Accessibility compliant design
+• Publication-ready quality
+
+This template will generate a professional infographic using advanced prompt engineering with specific design requirements for the ${type} industry.`;
+
+            document.getElementById('template-info').textContent = info;
+            document.getElementById('template-info').style.display = 'block';
+        }
+
+        function showDataPrompt() {
+            // Simulate the enhanced prompt generation
+            const prompt = `You are an expert infographic generation AI with exceptional attention to detail and design excellence. Your primary goal is to create stunning, professional-quality infographics that meet the highest standards of visual communication.
+
+**Core Requirements:**
+- **Perfect Accuracy**: Ensure zero spelling errors, grammatical mistakes, or factual inaccuracies in all text elements
+- **Spatial Excellence**: Maintain flawless spatial relationships with proper alignment, consistent spacing, balanced proportions, and logical visual hierarchy
+- **Logical Continuity**: Create coherent information flow where each element connects meaningfully to the overall narrative and data story
+- **Professional Polish**: Deliver publication-ready quality with clean typography, harmonious color schemes, and sophisticated design aesthetics
+
+**INFOGRAPHIC BRIEF:**
+Create a Business Report showcasing quarterly revenue data with upward trend analysis.
+
+**DESIGN SPECIFICATIONS:**
+- **Primary Visualization:** Bar charts with precise data representation
+- **Template Style:** Corporate-grade design with executive polish, clean geometric charts, and formal typography
+- **Color Palette:** Professional scheme using #2563eb, #64748b, #22c55e, #f59e0b with excellent contrast ratios
+- **Layout Style:** Modern design with clean-sans-serif typography
+- **Typography Hierarchy:** Large title (24-32pt), section headers (18-24pt), body text (12-16pt), data labels (10-14pt)
+
+**REQUIRED ELEMENTS:**
+- Compelling main title that summarizes the data story
+- Accurate data labels with proper number formatting
+- Trend indicators and directional arrows where applicable
+- Key metrics callouts in prominent boxes
+- Professional icons that enhance understanding
+- Clear legend and data source attribution
+- Consistent spacing grid (8px base unit)
+- High contrast text for accessibility
+
+**FORMAT:** Single vertical infographic panel (1024x1792px) optimized for both digital sharing and high-quality printing.`;
+
+            document.getElementById('prompt-preview').textContent = prompt;
+            document.getElementById('prompt-preview').style.display = 'block';
+        }
+
+        function showArticlePrompt() {
+            const prompt = `You are an expert infographic generation AI with exceptional attention to detail and design excellence...
+
+**INFOGRAPHIC BRIEF:**
+Create a Business Report summarizing company growth achievements and performance metrics.
+
+**CONTENT STRATEGY:**
+- Extract 3-5 most important key points
+- Create compelling narrative flow  
+- Highlight actionable insights and statistics
+- Use data-driven storytelling approach
+
+**DESIGN SPECIFICATIONS:**
+- **Template Style:** Corporate-grade design with executive polish and professional aesthetics
+- **Color Palette:** Professional scheme with excellent contrast
+- **Layout Style:** Modern design with clean typography
+- **Information Architecture:** Clear sections with logical progression
+
+**VISUAL QUALITY REQUIREMENTS:**
+- Magazine-quality design standards
+- Perfect typography with proper kerning and leading
+- Balanced composition with rule of thirds
+- Professional illustration style
+- Consistent visual language throughout
+- Error-free content with fact-checked information
+- Accessible color contrast (WCAG AA compliant)
+
+**FORMAT:** Single vertical infographic panel (1024x1792px) with professional layout grid and premium visual appeal.`;
+
+            document.getElementById('prompt-preview').textContent = prompt;
+            document.getElementById('prompt-preview').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

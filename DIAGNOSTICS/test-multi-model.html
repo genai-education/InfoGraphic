@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Model Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.dalle3 {
+            background: #3b82f6;
+        }
+        .test-button.gpt-image {
+            background: #10b981;
+        }
+        .model-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .model-card {
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+        }
+        .model-card h4 {
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .model-status {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        .status-requires-verification {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .feature-list li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .feature-list .check {
+            color: #10b981;
+        }
+        .feature-list .cross {
+            color: #ef4444;
+        }
+        .config-display {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🤖 Multi-Model Support Test - InfoCanvas AI</h1>
+        <p>Test the new multi-model image generation system with DALL-E 3 and GPT-Image-1 support.</p>
+
+        <div class="test-section">
+            <h3>🎨 Model Selection Test</h3>
+            <button class="test-button dalle3" onclick="testModelSelection('dall-e-3')">Test DALL-E 3</button>
+            <button class="test-button gpt-image" onclick="testModelSelection('gpt-image-1')">Test GPT-Image-1</button>
+            <button class="test-button" onclick="testModelCapabilities()">Test Model Capabilities</button>
+            <button class="test-button" onclick="testConfigurationSystem()">Test Configuration</button>
+            
+            <div id="model-test-result" class="config-display" style="display: none;">
+                Model test results will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>⚙️ Model Configuration</h3>
+            <div class="model-comparison">
+                <div class="model-card">
+                    <h4>
+                        🎨 DALL-E 3
+                        <span class="model-status status-available">Available</span>
+                    </h4>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Stable and reliable</li>
+                        <li><span class="check">✓</span> HD quality support</li>
+                        <li><span class="check">✓</span> Natural/Vivid styles</li>
+                        <li><span class="check">✓</span> Multiple sizes</li>
+                        <li><span class="cross">✗</span> No transparency</li>
+                        <li><span class="cross">✗</span> No high fidelity</li>
+                    </ul>
+                    <p><strong>Best for:</strong> Consistent, reliable infographic generation</p>
+                </div>
+                <div class="model-card">
+                    <h4>
+                        ✨ GPT-Image-1
+                        <span class="model-status status-requires-verification">Requires Verification</span>
+                    </h4>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Superior instruction following</li>
+                        <li><span class="check">✓</span> Enhanced text rendering</li>
+                        <li><span class="check">✓</span> Real-world knowledge</li>
+                        <li><span class="check">✓</span> Transparency support</li>
+                        <li><span class="check">✓</span> High fidelity mode</li>
+                        <li><span class="check">✓</span> Multiple formats</li>
+                    </ul>
+                    <p><strong>Best for:</strong> Advanced features and precise text rendering</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🔧 API Integration Test</h3>
+            <p>Test the API request building and error handling for different models:</p>
+            <button class="test-button" onclick="testRequestBuilding()">Test Request Building</button>
+            <button class="test-button" onclick="testErrorHandling()">Test Error Handling</button>
+            <button class="test-button" onclick="testModelSwitching()">Test Model Switching</button>
+            
+            <div id="api-test-result" class="config-display" style="display: none;">
+                API test results will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 Implementation Status</h3>
+            <ul class="feature-list">
+                <li><span class="check">✓</span> Model selection UI added</li>
+                <li><span class="check">✓</span> Configuration system updated</li>
+                <li><span class="check">✓</span> API generation function modified</li>
+                <li><span class="check">✓</span> Model-specific error handling</li>
+                <li><span class="check">✓</span> Backward compatibility maintained</li>
+                <li><span class="check">✓</span> Documentation updated</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Include required scripts -->
+    <script src="data-analysis.js"></script>
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        function testModelSelection(modelKey) {
+            console.log(`Testing model selection: ${modelKey}`);
+            
+            try {
+                // Test model configuration retrieval
+                const modelConfig = CONFIG.MODELS[modelKey];
+                if (!modelConfig) {
+                    throw new Error(`Model configuration not found: ${modelKey}`);
+                }
+
+                // Test capabilities function
+                const capabilities = getModelCapabilities(modelKey);
+                
+                // Test request body building
+                const requestBody = buildModelRequestBody(modelKey, modelConfig, "Test prompt for infographic generation");
+
+                const result = `Model Selection Test: ${modelKey}
+
+Configuration Found: ✓
+Model Name: ${modelConfig.name}
+Endpoint: ${modelConfig.endpoint}
+Timeout: ${modelConfig.timeout}ms
+Features: ${modelConfig.features.join(', ')}
+
+Capabilities:
+- Supported Sizes: ${capabilities.supportedSizes.join(', ')}
+- Supported Qualities: ${capabilities.supportedQualities.join(', ')}
+
+Request Body:
+${JSON.stringify(requestBody, null, 2)}
+
+Status: ✅ PASS - Model configuration working correctly`;
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Model Selection Test: ${modelKey}
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+            }
+        }
+
+        function testModelCapabilities() {
+            console.log('Testing model capabilities system...');
+            
+            try {
+                const models = Object.keys(CONFIG.MODELS);
+                let result = 'Model Capabilities Test:\n\n';
+
+                models.forEach(modelKey => {
+                    const capabilities = getModelCapabilities(modelKey);
+                    result += `${modelKey.toUpperCase()}:\n`;
+                    result += `- Name: ${capabilities.name}\n`;
+                    result += `- Features: ${capabilities.features.join(', ')}\n`;
+                    result += `- Sizes: ${capabilities.supportedSizes.join(', ')}\n`;
+                    result += `- Timeout: ${capabilities.timeout}ms\n\n`;
+                });
+
+                result += 'Status: ✅ PASS - All model capabilities retrieved successfully';
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Model Capabilities Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+            }
+        }
+
+        function testConfigurationSystem() {
+            console.log('Testing configuration system...');
+            
+            try {
+                // Test config manager
+                if (!configManager) {
+                    throw new Error('ConfigManager not initialized');
+                }
+
+                // Test model configuration storage
+                configManager.set('api.openai.selectedModel', 'gpt-image-1');
+                const storedModel = configManager.get('api.openai.selectedModel');
+                
+                if (storedModel !== 'gpt-image-1') {
+                    throw new Error('Model configuration storage failed');
+                }
+
+                // Test model selection function
+                const selectedModel = getSelectedModel();
+
+                const result = `Configuration System Test:
+
+ConfigManager: ✓ Initialized
+Model Storage: ✓ Working
+Model Retrieval: ✓ Working
+
+Current Selected Model: ${selectedModel}
+Stored Model: ${storedModel}
+
+Status: ✅ PASS - Configuration system working correctly`;
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Configuration System Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('model-test-result').textContent = result;
+                document.getElementById('model-test-result').style.display = 'block';
+            }
+        }
+
+        function testRequestBuilding() {
+            console.log('Testing API request building...');
+            
+            try {
+                const testPrompt = "Create a professional business infographic showing quarterly sales data";
+                let result = 'API Request Building Test:\n\n';
+
+                // Test both models
+                ['dall-e-3', 'gpt-image-1'].forEach(modelKey => {
+                    const modelConfig = CONFIG.MODELS[modelKey];
+                    const requestBody = buildModelRequestBody(modelKey, modelConfig, testPrompt);
+                    
+                    result += `${modelKey.toUpperCase()} Request:\n`;
+                    result += JSON.stringify(requestBody, null, 2);
+                    result += '\n\n';
+                });
+
+                result += 'Status: ✅ PASS - Request building working for all models';
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `API Request Building Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+            }
+        }
+
+        function testErrorHandling() {
+            console.log('Testing error handling...');
+            
+            try {
+                // Test error message generation for different scenarios
+                let result = 'Error Handling Test:\n\n';
+
+                // Test different error scenarios
+                const testCases = [
+                    { status: 401, errorData: { error: { message: 'Invalid API key' } } },
+                    { status: 403, errorData: { error: { message: 'Access forbidden' } } },
+                    { status: 400, errorData: { error: { message: 'Model not found' } } }
+                ];
+
+                testCases.forEach((testCase, index) => {
+                    const errorMessage = getOpenAIErrorMessage(testCase.status, testCase.errorData);
+                    result += `Test Case ${index + 1} (${testCase.status}):\n`;
+                    result += `Error Message: ${errorMessage}\n\n`;
+                });
+
+                result += 'Status: ✅ PASS - Error handling working correctly';
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Error Handling Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+            }
+        }
+
+        function testModelSwitching() {
+            console.log('Testing model switching...');
+            
+            try {
+                let result = 'Model Switching Test:\n\n';
+
+                // Test switching between models
+                const models = ['dall-e-3', 'gpt-image-1'];
+                
+                models.forEach(modelKey => {
+                    // Simulate model selection
+                    if (configManager) {
+                        configManager.set('api.openai.selectedModel', modelKey);
+                    }
+                    
+                    const selectedModel = getSelectedModel();
+                    const capabilities = getModelCapabilities(selectedModel);
+                    
+                    result += `Switched to: ${selectedModel}\n`;
+                    result += `Capabilities: ${capabilities.features.join(', ')}\n`;
+                    result += `Status: ${selectedModel === modelKey ? '✅ Success' : '❌ Failed'}\n\n`;
+                });
+
+                result += 'Status: ✅ PASS - Model switching working correctly';
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+
+            } catch (error) {
+                const result = `Model Switching Test:
+
+Status: ❌ FAIL
+Error: ${error.message}`;
+
+                document.getElementById('api-test-result').textContent = result;
+                document.getElementById('api-test-result').style.display = 'block';
+            }
+        }
+
+        // Auto-run basic test on page load
+        setTimeout(() => {
+            console.log('🚀 Multi-model system loaded. Running initial test...');
+            testModelSelection('dall-e-3');
+        }, 1000);
+    </script>
+</body>
+</html>

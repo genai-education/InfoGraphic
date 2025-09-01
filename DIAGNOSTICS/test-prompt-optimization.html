@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Optimization Test - InfoCanvas AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .test-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .test-section h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .test-button.success {
+            background: #10b981;
+        }
+        .test-button.warning {
+            background: #f59e0b;
+        }
+        .test-button.danger {
+            background: #ef4444;
+        }
+        .prompt-display {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.875rem;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            border-left: 4px solid #3b82f6;
+        }
+        .length-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        .length-safe {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .length-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .length-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .comparison-item {
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        .comparison-item h4 {
+            margin: 0 0 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Prompt Optimization Test - InfoCanvas AI</h1>
+        <p>Test the intelligent prompt compression system that maintains quality while staying within DALL-E 3's character limits.</p>
+
+        <div class="test-section">
+            <h3>📏 Prompt Length Testing</h3>
+            <button class="test-button" onclick="testBusinessData()">Test Business Data</button>
+            <button class="test-button" onclick="testMarketingData()">Test Marketing Data</button>
+            <button class="test-button" onclick="testLongArticle()">Test Long Article</button>
+            <button class="test-button" onclick="testComplexData()">Test Complex Data</button>
+            <button class="test-button success" onclick="runAllTests()">Run All Tests</button>
+            
+            <div id="length-indicator" class="length-indicator" style="display: none;">
+                <span id="length-text">Length: 0 / 3800 characters</span>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="status-text">Safe</span>
+            </div>
+            
+            <div id="prompt-display" class="prompt-display" style="display: none;">
+                Generated prompt will appear here...
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>⚡ Optimization Levels</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h4>🟢 Minimal Compression (90%)</h4>
+                    <p>Slight reduction in verbose sections while maintaining all quality standards.</p>
+                    <ul>
+                        <li>Condense repetitive phrases</li>
+                        <li>Use professional shorthand</li>
+                        <li>Maintain all core requirements</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h4>🟡 Moderate Compression (70%)</h4>
+                    <p>Balanced reduction focusing on essential quality elements.</p>
+                    <ul>
+                        <li>Prioritize critical design specs</li>
+                        <li>Combine related requirements</li>
+                        <li>Keep key quality indicators</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h4>🔴 Aggressive Compression (50%)</h4>
+                    <p>Maximum compression while preserving professional standards.</p>
+                    <ul>
+                        <li>Ultra-condensed format</li>
+                        <li>Essential elements only</li>
+                        <li>Maintain agency-quality output</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h4>📊 Character Limits</h4>
+                    <p>DALL-E 3 prompt constraints and optimization targets.</p>
+                    <ul>
+                        <li><strong>Hard Limit:</strong> 4000 characters</li>
+                        <li><strong>Safe Target:</strong> 3800 characters</li>
+                        <li><strong>Optimal Range:</strong> 2000-3500 characters</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>🎯 Quality Preservation</h3>
+            <p>The optimization system maintains these critical quality elements:</p>
+            <ul>
+                <li><strong>Perfect Accuracy:</strong> Error-free text and data representation</li>
+                <li><strong>Professional Design:</strong> Agency-level visual standards</li>
+                <li><strong>Template Specificity:</strong> Industry-appropriate styling</li>
+                <li><strong>Format Optimization:</strong> Vertical 1024x1792px layout</li>
+                <li><strong>Typography Hierarchy:</strong> Proper font sizing and spacing</li>
+                <li><strong>Color Harmony:</strong> Professional palette application</li>
+                <li><strong>Accessibility:</strong> High contrast and readability</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Include required scripts -->
+    <script src="data-analysis.js"></script>
+    <script src="validation-system.js"></script>
+    <script src="config-manager.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        // Test data samples
+        const testSamples = {
+            businessData: `Quarter,Revenue,Profit
+Q1 2024,2500000,450000
+Q2 2024,2800000,520000
+Q3 2024,3200000,640000
+Q4 2024,3600000,780000`,
+            
+            marketingData: `Channel,Impressions,Clicks,Conversions,Cost
+Social Media,125000,3500,280,8500
+Email Marketing,85000,4200,420,3200
+Content Marketing,95000,2800,180,5500
+Paid Advertising,180000,7200,650,15000
+SEO Organic,220000,8800,520,2800`,
+            
+            longArticle: `Our comprehensive annual report reveals unprecedented growth across all business sectors in 2024. Revenue increased by 44% year-over-year, reaching $12.1 million, while maintaining strong profit margins of 22%. The marketing department achieved exceptional results with a 35% increase in qualified leads, contributing directly to our sales success. Customer satisfaction scores improved significantly to 4.8 out of 5, reflecting our commitment to service excellence. Operational efficiency gains of 15% helped reduce costs while maintaining the highest quality standards. Our digital transformation initiatives resulted in 40% faster processing times and improved customer experience metrics. The healthcare division launched three new innovative products, capturing 12% market share in the competitive wellness sector. International expansion efforts yielded positive results with successful market entry in five new countries, generating $2.3 million in additional revenue. Employee satisfaction reached an all-time high of 4.6 out of 5, with 92% retention rate among key personnel. Sustainability initiatives reduced our carbon footprint by 25% while achieving cost savings of $450,000 annually.`,
+            
+            complexData: `Product,Q1_Sales,Q1_Profit,Q2_Sales,Q2_Profit,Q3_Sales,Q3_Profit,Q4_Sales,Q4_Profit,Growth_Rate,Market_Share
+Product_A,450000,85000,520000,98000,580000,115000,650000,135000,44.4,23.5
+Product_B,320000,55000,380000,68000,420000,78000,480000,92000,50.0,18.2
+Product_C,280000,42000,310000,48000,340000,55000,380000,65000,35.7,14.8
+Product_D,180000,25000,210000,32000,240000,38000,280000,48000,55.6,10.9
+Product_E,150000,18000,170000,22000,190000,26000,220000,32000,46.7,8.6`
+        };
+
+        function testPromptWithData(data, type, description) {
+            console.log(`\n=== Testing: ${description} ===`);
+            
+            // Simulate analysis results
+            const mockAnalysis = {
+                insights: ['Strong growth trend', 'Seasonal patterns evident'],
+                basic: { count: 4, mean: 750, sum: 3000, min: 500, max: 1200 },
+                recommendedChartType: 'bar',
+                statistical: { trend: { slope: 0.15 } }
+            };
+            
+            try {
+                const prompt = generateEnhancedPrompt(data, type, mockAnalysis);
+                const validation = validatePromptLength(prompt);
+                
+                displayPromptResults(prompt, validation, description);
+                return { prompt, validation, description };
+            } catch (error) {
+                console.error(`Error testing ${description}:`, error);
+                return null;
+            }
+        }
+
+        function displayPromptResults(prompt, validation, description) {
+            const lengthIndicator = document.getElementById('length-indicator');
+            const lengthText = document.getElementById('length-text');
+            const progressFill = document.getElementById('progress-fill');
+            const statusText = document.getElementById('status-text');
+            const promptDisplay = document.getElementById('prompt-display');
+            
+            // Show results
+            lengthIndicator.style.display = 'flex';
+            promptDisplay.style.display = 'block';
+            
+            // Update length indicator
+            lengthText.textContent = `${description}: ${validation.length} / 3800 characters`;
+            
+            // Update progress bar
+            const percentage = (validation.length / 3800) * 100;
+            progressFill.style.width = `${Math.min(percentage, 100)}%`;
+            
+            // Update styling based on length
+            lengthIndicator.className = 'length-indicator';
+            if (validation.isValid) {
+                lengthIndicator.classList.add('length-safe');
+                progressFill.style.background = '#10b981';
+                statusText.textContent = '✅ Safe';
+            } else if (validation.length < 4200) {
+                lengthIndicator.classList.add('length-warning');
+                progressFill.style.background = '#f59e0b';
+                statusText.textContent = '⚠️ Warning';
+            } else {
+                lengthIndicator.classList.add('length-danger');
+                progressFill.style.background = '#ef4444';
+                statusText.textContent = '❌ Too Long';
+            }
+            
+            // Display prompt
+            promptDisplay.textContent = prompt;
+        }
+
+        function testBusinessData() {
+            testPromptWithData(testSamples.businessData, 'data', 'Business Quarterly Data');
+        }
+
+        function testMarketingData() {
+            testPromptWithData(testSamples.marketingData, 'data', 'Marketing Channel Performance');
+        }
+
+        function testLongArticle() {
+            testPromptWithData(testSamples.longArticle, 'article', 'Long Article Content');
+        }
+
+        function testComplexData() {
+            testPromptWithData(testSamples.complexData, 'data', 'Complex Multi-Metric Data');
+        }
+
+        function runAllTests() {
+            console.log('\n🧪 Running comprehensive prompt optimization tests...\n');
+            
+            const results = [
+                testPromptWithData(testSamples.businessData, 'data', 'Business Data'),
+                testPromptWithData(testSamples.marketingData, 'data', 'Marketing Data'),
+                testPromptWithData(testSamples.longArticle, 'article', 'Long Article'),
+                testPromptWithData(testSamples.complexData, 'data', 'Complex Data')
+            ].filter(result => result !== null);
+            
+            // Summary
+            console.log('\n📊 Test Summary:');
+            results.forEach(result => {
+                const status = result.validation.isValid ? '✅ PASS' : '❌ FAIL';
+                console.log(`${status} ${result.description}: ${result.validation.length} chars`);
+            });
+            
+            const allPassed = results.every(result => result.validation.isValid);
+            console.log(`\n🎯 Overall Result: ${allPassed ? '✅ ALL TESTS PASSED' : '❌ SOME TESTS FAILED'}`);
+            
+            // Display last result
+            if (results.length > 0) {
+                const lastResult = results[results.length - 1];
+                displayPromptResults(lastResult.prompt, lastResult.validation, 'All Tests Summary');
+            }
+        }
+
+        // Auto-run basic test on page load
+        setTimeout(() => {
+            console.log('🚀 Prompt optimization system loaded. Running initial test...');
+            testBusinessData();
+        }, 1000);
+    </script>
+</body>
+</html>
